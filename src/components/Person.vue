@@ -1,5 +1,6 @@
 <template>
   <div class="person">
+    <!-- 模板里会自动调用value -->
     <h2>{{ name }}</h2>
     <h2>{{ age }}</h2>
     <button @click="showTel">查看联系方式</button>
@@ -20,19 +21,26 @@
     name: 'Person123'
   })
 
+  import { ref } from 'vue'
+
   // 数据
-  // 注意：这里的name、age、tel是普通变量，不是响应式数据，如果需要响应式数据，需要使用ref或者reactive
-  let name = '张三';
-  let age = 18;
+  // 想让谁是响应式的，就用ref包裹起来
+  // ref是一个函数，返回一个响应式的对象
+  let name = ref('张三');
+  let age = ref(18);
   let tel = '1234567890';
+
+  // console.log(name);
+  // console.log(age);
+  // console.log(tel);
 
   // 方法
   function ChangeName() {
-    name = '李四';  // name值改了，但不是响应式的
+    name.value = '李四';  // 修改响应式数据的值，需要通过.value来修改
   }
 
   function ChangeAge() {
-    age += 1;
+    age.value += 1;
   }
 
   function showTel() {
