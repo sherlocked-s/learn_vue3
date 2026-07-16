@@ -1,9 +1,7 @@
 <template>
   <!--html代码-->
-  <div class="app">
-    <h1>hello vue3</h1>
+  <!-- vue3里面可以有多个根标签 -->
     <Person/>  <!-- 使用Person组件 -->
-  </div>
 </template>
 
 <script lang="ts">
@@ -17,12 +15,3 @@
   }
 </script>
 
-<style>
-/* CSS代码 */
-  .app {
-    background-color: #ddd;
-    box-shadow: 0 0 10px;
-    border-radius: 10px; 
-    padding: 20px;
-  }
-</style>
