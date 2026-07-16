@@ -57,6 +57,17 @@
       }
 
       return { name, age, tel, ChangeName, ChangeAge, showTel };  // 返回的数据和方法可以在模板中使用
+
+      // setup的返回值也可以是一个渲染函数，这个函数会在组件渲染时执行，返回的内容会作为组件的渲染结果
+      // return function () {
+      //   return "哈哈"
+      // }
+
+      // return () =>{
+      //   return "哈哈"
+      // }
+
+      // return () =>"哈哈"
     }
   }
 </script>
