@@ -5,6 +5,10 @@
     <button @click="showTel">查看联系方式</button>
     <button @click="changeName">修改名字</button>
     <button @click="changeAge">修改年龄</button>
+    <hr>
+    <h2>测试：{{ a }}</h2>
+    <h2>测试2：{{ c }}</h2>
+    <button @click="b">测试</button>
   </div>
 </template>
 
@@ -12,24 +16,19 @@
   export default {
     name: 'Person',
     // vue2中是选项式（配置式）写法
-    // data() {
-    //   return {
-    //     name: '张三',
-    //     age: 18,
-    //     tel: '1234567890'
-    //   }
-    // },
-    // methods: {
-    //   showTel() {
-    //     alert(`联系方式: ${this.tel}`);
-    //   },
-    //   changeName() {
-    //     this.name = '李四';
-    //   },
-    //   changeAge() {
-    //     this.age += 1;
-    //   }
-    // },
+    // data和methods可以跟setup同时存在
+    data() {
+      return {
+        a: 100,
+        // data里可以访问setup里返回的数据和方法
+        c: this.name
+      }
+    },
+    methods: {
+      b() {
+        console.log('我是methods里的b方法');
+      }
+    },
     // setup是一个全新的配置项，值是函数
     setup() {
       // setup函数中可以使用Composition API
