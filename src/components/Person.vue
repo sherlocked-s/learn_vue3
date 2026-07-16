@@ -1,51 +1,52 @@
 <template>
   <div class="person">
-    <!-- 模板里会自动调用value -->
-    <h2>{{ name }}</h2>
-    <h2>{{ age }}</h2>
-    <button @click="showTel">查看联系方式</button>
-    <button @click="changeName">修改名字</button>
-    <button @click="changeAge">修改年龄</button>
+    <h2>汽车信息：一辆{{ car.brand }}车，价值{{ car.price }}元</h2>
+    <button @click="changePrice">修改汽车的价格</button>
+    <br>
+    <h2>游戏列表：</h2>
+    <ul>
+      <li v-for="game in games" :key="game.id">{{ game.name }}</li>
+    </ul>
+    <button @click="changeFirstGame">修改第一个游戏的名字</button>
   </div>
 </template>
-
-<!-- <script lang="ts">
-  export default {
-    name: 'Person'
-  }
-</script> -->
 
 <script setup lang="ts">
   // vue3.3+
   defineOptions({
-    name: 'Person123'
+    name: 'Person'
   })
 
-  import { ref } from 'vue'
+  import { reactive } from 'vue'
 
   // 数据
-  // 想让谁是响应式的，就用ref包裹起来
-  // ref是一个函数，返回一个响应式的对象
-  let name = ref('张三');
-  let age = ref(18);
-  let tel = '1234567890';
+  let car = reactive({
+    brand: '奔驰',
+    price: 1000000
+  })
 
-  // console.log(name);
-  // console.log(age);
-  // console.log(tel);
+  let games = reactive([{
+    name: '王者荣耀',
+    id: '01'
+  }, {
+    name: '英雄联盟',
+    id: '02'
+  }, {
+    name: '和平精英',
+    id: '03'
+  }])
+
+  console.log(car)  // 输出奔驰
 
   // 方法
-  function ChangeName() {
-    name.value = '李四';  // 修改响应式数据的值，需要通过.value来修改
+  function changePrice() {
+    car.price += 100000
   }
 
-  function ChangeAge() {
-    age.value += 1;
+  function changeFirstGame() {
+    games[0]!.name = '原神'
   }
 
-  function showTel() {
-    alert(`联系方式: ${tel}`);
-  }
 </script>
 
 <style scoped>
@@ -57,5 +58,8 @@
   }
   button {
     margin-right: 0 5px;
+  }
+  li {
+    font-size: 20px;
   }
 </style>
