@@ -1,12 +1,9 @@
 <template>
   <div class="person">
-    <h2>汽车信息：一辆{{ car.brand }}车，价值{{ car.price }}元</h2>
-    <button @click="changeBrand">修改汽车的品牌</button>
-    <button @click="changePrice">修改汽车的价格</button>
-    <button @click="changeCar">修改汽车</button>
-    <hr />
-    <h2>计算总和：{{ sum }}</h2>
-    <button @click="changeSum">点我sum加一</button>
+    <h2>姓名：{{ person.name }},{{ nameRef }}</h2>
+    <h2>年龄：{{ person.age }}</h2>
+    <button @click="changeName">修改姓名</button>
+    <button @click="changeAge">修改年龄</button>
   </div>
 </template>
 
@@ -16,55 +13,29 @@
     name: 'Person'
   })
 
-  import { ref,reactive } from 'vue'
+  import { reactive,toRefs,toRef } from 'vue'
 
   // 数据
-  // 如果将一个对象赋值给ref，那么这个对象将通过reactive（）转为具有深层次响应式的对象
-  // 使用规则：
-  // 1. 如果是基本类型，使用ref
-  // 2. 如果是对象类型，层级不深，使用ref、reactive都可以
-  // 3. 如果是对象类型，层级深，使用ref
-  let car = ref({
-    brand: '奔驰',
-    price: 1000000
+  let person = reactive({
+    name: '张三',
+    age: 18
   })
-  let sum = ref(0)
+
+  // 数据解构，此时解构出来的name和age是普通变量，不是响应式的
+  // let { name, age } = person
+  // console.log(name, age) // 张三 18
+  // 使用toRefs解构，解构出来的name和age是响应式的
+  // 并且下面的方法中修改name和age时，把Person里的name和age也改变了
+  let { name, age } = toRefs(person)
+  let nameRef = toRef(person, 'name')
 
   // 方法
-  function changePrice() {
-    car.value.price += 100000
-}
-
-  function changeBrand() {
-    car.value.brand = '宝马'
+  function changeName() {
+    name.value += '~'
   }
-
-  // reactive重新分配一个新对象，会失去响应式
-  function changeCar() {
-    // car = {
-    //   brand: '奥迪',
-    //   price: 800000
-    // }  // 不更新
-
-    // car = reactive({
-    //   brand: '奥迪',
-    //   price: 800000
-    // })  // 不更新
-
-    // Object.assign(car, {
-    //   brand: '奥迪',
-    //   price: 800000
-    // })  // 更新 reactive
-
-    car.value = {
-      brand: '奥迪',
-      price: 800000
-    }  // 更新 ref
-  }
-
-  function changeSum() {
-    sum.value++
-    // sum = ref(9)  // 不行，不能越过value
+  
+  function changeAge() {
+    age.value += 1
   }
 
 </script>
