@@ -1,13 +1,12 @@
 <template>
   <div class="person">
     <h2>汽车信息：一辆{{ car.brand }}车，价值{{ car.price }}元</h2>
+    <button @click="changeBrand">修改汽车的品牌</button>
     <button @click="changePrice">修改汽车的价格</button>
-    <br>
-    <h2>游戏列表：</h2>
-    <ul>
-      <li v-for="game in games" :key="game.id">{{ game.name }}</li>
-    </ul>
-    <button @click="changeFirstGame">修改第一个游戏的名字</button>
+    <button @click="changeCar">修改汽车</button>
+    <hr />
+    <h2>计算总和：{{ sum }}</h2>
+    <button @click="changeSum">点我sum加一</button>
   </div>
 </template>
 
@@ -17,33 +16,55 @@
     name: 'Person'
   })
 
-  import { ref } from 'vue'
+  import { ref,reactive } from 'vue'
 
   // 数据
   // 如果将一个对象赋值给ref，那么这个对象将通过reactive（）转为具有深层次响应式的对象
+  // 使用规则：
+  // 1. 如果是基本类型，使用ref
+  // 2. 如果是对象类型，层级不深，使用ref、reactive都可以
+  // 3. 如果是对象类型，层级深，使用ref
   let car = ref({
     brand: '奔驰',
     price: 1000000
   })
-
-  let games = ref([{
-    name: '王者荣耀',
-    id: '01'
-  }, {
-    name: '英雄联盟',
-    id: '02'
-  }, {
-    name: '和平精英',
-    id: '03'
-  }])
+  let sum = ref(0)
 
   // 方法
   function changePrice() {
     car.value.price += 100000
+}
+
+  function changeBrand() {
+    car.value.brand = '宝马'
   }
 
-  function changeFirstGame() {
-    games.value[0]!.name = '原神'
+  // reactive重新分配一个新对象，会失去响应式
+  function changeCar() {
+    // car = {
+    //   brand: '奥迪',
+    //   price: 800000
+    // }  // 不更新
+
+    // car = reactive({
+    //   brand: '奥迪',
+    //   price: 800000
+    // })  // 不更新
+
+    // Object.assign(car, {
+    //   brand: '奥迪',
+    //   price: 800000
+    // })  // 更新 reactive
+
+    car.value = {
+      brand: '奥迪',
+      price: 800000
+    }  // 更新 ref
+  }
+
+  function changeSum() {
+    sum.value++
+    // sum = ref(9)  // 不行，不能越过value
   }
 
 </script>
