@@ -17,15 +17,16 @@
     name: 'Person'
   })
 
-  import { reactive } from 'vue'
+  import { ref } from 'vue'
 
   // 数据
-  let car = reactive({
+  // 如果将一个对象赋值给ref，那么这个对象将通过reactive（）转为具有深层次响应式的对象
+  let car = ref({
     brand: '奔驰',
     price: 1000000
   })
 
-  let games = reactive([{
+  let games = ref([{
     name: '王者荣耀',
     id: '01'
   }, {
@@ -36,15 +37,13 @@
     id: '03'
   }])
 
-  console.log(car)  // 输出奔驰
-
   // 方法
   function changePrice() {
-    car.price += 100000
+    car.value.price += 100000
   }
 
   function changeFirstGame() {
-    games[0]!.name = '原神'
+    games.value[0]!.name = '原神'
   }
 
 </script>
