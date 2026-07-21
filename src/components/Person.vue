@@ -1,8 +1,6 @@
 <template>
   <div class="person">
-    <h1>情况四：监视ref或reactive定义的【对象类型】数据中的【某个属性】，注意点如下：</h1>
-    <h1>1.若该属性值不是【对象类型】，需要写成函数形式</h1>
-    <h1>2.若该属性值依然是【对象类型】，可直接编，也可写成函数，不过建议写成函数</h1>
+    <h1>情况五：监视上述多个数据</h1>
     <h2>姓名：{{ person.name }}，年龄：{{ person.age }}</h2>
     <h2>汽车：{{ person.car.c1 }}，{{ person.car.c2 }}</h2>
     <button @click="changeName">修改姓名</button>
@@ -53,26 +51,8 @@
     person.car = {c1: '雅迪', c2: '爱玛'}
   }
 
-  // watch(()=>{return person.name}, (newVal, oldVal)=>{
-  //   console.log('person的name变化了', newVal, oldVal)  // person的name变化了 张三~ 张三
-  // })
-
-  // getter函数里的return和{}可以省略
-  // watch(()=> person.name, (newVal, oldVal)=>{
-  //   console.log('person的name变化了', newVal, oldVal)  // person的name变化了 张三~ 张三
-  // })
-
-  // watch(person.car, (newVal, oldVal)=>{
-  //   console.log('person.car变化了', newVal, oldVal)  // 只能监视到c1和c2的变化，监视不到整个车，不是原来的car了
-  // })
-
-  // watch(()=>person.car, (newVal, oldVal)=>{
-  //   console.log('person.car变化了', newVal, oldVal)  // 此时监视的是对象的地址值，整个car能监视到，c1和c2的变化监视不到
-  // })
-
-  // 终极方案
-  watch(()=>person.car, (newVal, oldVal)=>{
-    console.log('person.car变化了', newVal, oldVal)  // 开启深度监视，就能把所有都监视到
+  watch([()=>person.name, ()=>person.car.c1], (newVal, oldVal)=>{
+    console.log('person.car变化了', newVal, oldVal)
   }, {deep: true})
 
 </script>
