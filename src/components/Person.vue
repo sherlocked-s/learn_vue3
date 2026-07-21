@@ -1,10 +1,15 @@
 <template>
   <div class="person">
-    <h1>情况三：监视【reactive】定义的【对象类型】数据</h1>
+    <h1>情况四：监视ref或reactive定义的【对象类型】数据中的【某个属性】，注意点如下：</h1>
+    <h1>1.若该属性值不是【对象类型】，需要写成函数形式</h1>
+    <h1>2.若该属性值依然是【对象类型】，可直接编，也可写成函数，不过建议写成函数</h1>
     <h2>姓名：{{ person.name }}，年龄：{{ person.age }}</h2>
+    <h2>汽车：{{ person.car.c1 }}，{{ person.car.c2 }}</h2>
     <button @click="changeName">修改姓名</button>
     <button @click="changeAge">修改年龄</button>
-    <button @click="changePerson">修改整个人</button>
+    <button @click="changeC1">修改第一台车</button>
+    <button @click="changeC2">修改第二台车</button>
+    <button @click="changeCar">修改整个车</button>
   </div>
 </template>
 
@@ -15,11 +20,18 @@
   })
 
   import { reactive,watch } from 'vue'
+
+  // 数据
   let person = reactive({
     name: '张三',
-    age: 18
+    age: 18,
+    car: {
+      c1: '宝马',
+      c2: '奔驰'
+    }
   })
 
+  // 方法
   function changeName() {
     person.name += '~'
   }
@@ -28,25 +40,40 @@
     person.age += 1
   }
 
-  function changePerson() {
-    // 这里并不能整体修改，reactive定义的对象类型数据，不能整体修改，只能修改对象的属性值
-    // person = {
-    //   name: '王五',
-    //   age: 25
-    // }
-    // 想修改需要用Object.assign()方法
-    // 房子没变，换了壁纸和沙发
-    Object.assign(person, {
-      name: '王五',
-      age: 25
-    })
+  function changeC1() {
+    person.car.c1 = '奥迪'
   }
 
-  // 默认开启深度监视，且无法关闭
-  watch(person, (newVal, oldVal) => {
-    console.log('person对象发生了变化', newVal, oldVal)
-  })
+  function changeC2() {
+    person.car.c2 = '大众'
+  }
 
+  function changeCar() {
+    // 这里是可以整体修改car的
+    person.car = {c1: '雅迪', c2: '爱玛'}
+  }
+
+  // watch(()=>{return person.name}, (newVal, oldVal)=>{
+  //   console.log('person的name变化了', newVal, oldVal)  // person的name变化了 张三~ 张三
+  // })
+
+  // getter函数里的return和{}可以省略
+  // watch(()=> person.name, (newVal, oldVal)=>{
+  //   console.log('person的name变化了', newVal, oldVal)  // person的name变化了 张三~ 张三
+  // })
+
+  // watch(person.car, (newVal, oldVal)=>{
+  //   console.log('person.car变化了', newVal, oldVal)  // 只能监视到c1和c2的变化，监视不到整个车，不是原来的car了
+  // })
+
+  // watch(()=>person.car, (newVal, oldVal)=>{
+  //   console.log('person.car变化了', newVal, oldVal)  // 此时监视的是对象的地址值，整个car能监视到，c1和c2的变化监视不到
+  // })
+
+  // 终极方案
+  watch(()=>person.car, (newVal, oldVal)=>{
+    console.log('person.car变化了', newVal, oldVal)  // 开启深度监视，就能把所有都监视到
+  }, {deep: true})
 
 </script>
 
